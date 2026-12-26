@@ -1,0 +1,125 @@
+# ---------- OS / editor / local tooling ----------
+.DS_Store
+*.swp
+*~
+.claude/
+.cursor/
+.beads/
+.superpowers/
+.worktrees/
+
+# ---------- Secrets (NEVER commit) ----------
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+.npmrc
+modal.toml
+
+# ---------- Internal plans and notes (this repo is public; they live in ../tilawa-private) ----------
+PLAN*.md
+.private/
+.scratch/autolab/config.json
+.scratch/v6/
+.scratch/pron-ff/
+.scratch/cleanup/
+.impeccable/config.json
+
+# ---------- Python ----------
+__pycache__/
+.venv/
+.venv-web/
+.pytest_cache/
+*.pyc
+*.egg-info/
+
+# ---------- Node / TypeScript ----------
+node_modules
+dist
+*.tsbuildinfo
+web/frontend/dist-server/
+# ONNX Runtime WASM files (copied to public/ via vite postinstall)
+web/frontend/public/*.wasm
+web/frontend/public/*.mjs
+web/frontend/test/debug/
+web/frontend/test/stab-gate-*.json
+# NPL-derived lexicon of the old 0.x demo
+web/frontend/public/zipformer_quran.json
+
+# ---------- Audio and model weights (this repo is public; fixtures are allowed per package) ----------
+*.m4a
+*.wav
+*.mp3
+*.webm
+*.ogg
+*.opus
+*.flac
+*.aac
+*.onnx
+*.onnx.data
+!packages/tilawa-core/test/fixtures/tiny-v6/*.onnx
+!packages/sdk/test/fixtures/tiny-v6/*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.parquet
+
+# ---------- Research scratch outputs ----------
+.scratch/bookmark-tracker/review/audio/
+.scratch/v1-roadmap/review-55/audio/
+.scratch/v1-roadmap/bucket-review/audio/
+.scratch/bench/
+.scratch/e2e/
+.scratch/clips/
+.scratch/e1b/
+.scratch/help/
+.scratch/tlog/
+.scratch/student/
+.scratch/jumps/
+.scratch/models/
+.scratch/gold/
+.scratch/help-dev/
+.scratch/leadin/
+.scratch/sdk-help/
+.scratch/qasr-listener-comparison-monitor/
+.scratch/scoreboard/
+.scratch/session-bench/qud/
+.scratch/session-bench/build/
+.scratch/help-review/
+.scratch/lab/cache/
+.scratch/autolab/run/
+.autolab/
+output/
+modal/live-dist/
+packages/probe/public/models/
+packages/probe/public/clips/
+packages/probe/public/ort/
+packages/sample/public/models/
+packages/sample/public/ort/
+packages/sample/public/clips/
+# Raw /help server data and user audio: never public
+.scratch/help-v2/
+web/frontend/storage/
+# Regenerated on every e2e run
+web/frontend/test/help-screens/
+web/frontend/test/demo-screens/
+!packages/sdk/test/fixtures/tiny/model.onnx
+!packages/sdk/test/fixtures/tiny-v2/model.onnx
+!packages/tilawa-core/test/fixtures/tiny-v2/model.onnx
+!packages/sdk/test/fixtures/*.wav
+!web/frontend/e2e/fixtures/*.wav
+!packages/tilawa-flutter/example/assets/*.wav
+
+# ---------- Swift ----------
+.build/
+.swiftpm/
+Package.resolved
+*.xcuserstate
+xcuserdata/

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "description": "Golden rules corpus for Nūn Sākinah and Tanwīn (أحكام النون الساكنة والتنوين)",
+  "cases": [
+    {
+      "id": "izhar-halqi-nun-kha",
+      "words": ["مِنْ", "خَوْفٍ"],
+      "refs": [{ "surah": 106, "ayah": 4, "word": 6 }, { "surah": 106, "ayah": 4, "word": 7 }],
+      "expected": [
+        {
+          "rule": "izhar_halqi",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 0,
+          "start": { "surah": 106, "ayah": 4, "word": 6 },
+          "end": { "surah": 106, "ayah": 4, "word": 7 }
+        },
+        {
+          "rule": "unknown",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": null,
+          "fallbackReason": "missing_next_word",
+          "start": { "surah": 106, "ayah": 4, "word": 7 },
+          "end": { "surah": 106, "ayah": 4, "word": 7 }
+        }
+      ]
+    },
+    {
+      "id": "missing-diacritics-fallback",
+      "words": ["من", "يقول"],
+      "refs": [{ "surah": 2, "ayah": 8, "word": 3 }, { "surah": 2, "ayah": 8, "word": 4 }],
+      "expected": [
+        {
+          "rule": "unknown",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": null,
+          "fallbackReason": "missing_diacritics",
+          "start": { "surah": 2, "ayah": 8, "word": 3 },
+          "end": { "surah": 2, "ayah": 8, "word": 4 }
+        }
+      ]
+    },
+    {
+      "id": "idgham-ghunnah-nun-ya-uthmani",
+      "words": ["مَن", "يَقُولُ"],
+      "refs": [{ "surah": 2, "ayah": 8, "word": 3 }, { "surah": 2, "ayah": 8, "word": 4 }],
+      "expected": [
+        {
+          "rule": "idgham_ghunnah",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 2,
+          "start": { "surah": 2, "ayah": 8, "word": 3 },
+          "end": { "surah": 2, "ayah": 8, "word": 4 }
+        }
+      ]
+    },
+    {
+      "id": "idgham-ghunnah-nun-ya-voweled",
+      "words": ["مَنْ", "يَقُولُ"],
+      "refs": [{ "surah": 2, "ayah": 8, "word": 3 }, { "surah": 2, "ayah": 8, "word": 4 }],
+      "expected": [
+        {
+          "rule": "idgham_ghunnah",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 2,
+          "start": { "surah": 2, "ayah": 8, "word": 3 },
+          "end": { "surah": 2, "ayah": 8, "word": 4 }
+        }
+      ]
+    },
+    {
+      "id": "idgham-no-ghunnah-nun-ra",
+      "words": ["مِنْ", "رَبِّهِمْ"],
+      "refs": [{ "surah": 2, "ayah": 5, "word": 4 }, { "surah": 2, "ayah": 5, "word": 5 }],
+      "expected": [
+        {
+          "rule": "idgham_no_ghunnah",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 0,
+          "start": { "surah": 2, "ayah": 5, "word": 4 },
+          "end": { "surah": 2, "ayah": 5, "word": 5 }
+        }
+      ]
+    },
+    {
+      "id": "idgham-exception-same-word-dunya",
+      "words": ["الدُّنْيَا"],
+      "refs": [{ "surah": 2, "ayah": 85, "word": 22 }],
+      "expected": [
+        {
+          "rule": "idgham_exception_same_word",
+          "boundary": "intra_word",
+          "expectedGhunnahCounts": 0,
+          "start": { "surah": 2, "ayah": 85, "word": 22 },
+          "end": { "surah": 2, "ayah": 85, "word": 22 }
+        }
+      ]
+    },
+    {
+      "id": "iqlab-nun-ba",
+      "words": ["مِنۢ", "بَعْدِ"],
+      "refs": [{ "surah": 2, "ayah": 27, "word": 6 }, { "surah": 2, "ayah": 27, "word": 7 }],
+      "expected": [
+        {
+          "rule": "iqlab",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 2,
+          "start": { "surah": 2, "ayah": 27, "word": 6 },
+          "end": { "surah": 2, "ayah": 27, "word": 7 }
+        }
+      ]
+    },
+    {
+      "id": "ikhfa-haqiqi-tanwin-shin",
+      "words": ["شَيْءٍ", "شَهِيدٌ"],
+      "refs": [{ "surah": 22, "ayah": 17, "word": 24 }, { "surah": 22, "ayah": 17, "word": 25 }],
+      "expected": [
+        {
+          "rule": "ikhfa_haqiqi",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 2,
+          "start": { "surah": 22, "ayah": 17, "word": 24 },
+          "end": { "surah": 22, "ayah": 17, "word": 25 }
+        },
+        {
+          "rule": "unknown",
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": null,
+          "fallbackReason": "missing_next_word",
+          "start": { "surah": 22, "ayah": 17, "word": 25 },
+          "end": { "surah": 22, "ayah": 17, "word": 25 }
+        }
+      ]
+    }
+  ]
+}

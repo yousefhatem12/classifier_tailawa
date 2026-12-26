@@ -1,0 +1,21 @@
+{
+  "name": "tilawa-demo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.app.json && vite build",
+    "assets": "node scripts/prepare-assets.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tilawa/core": "file:../../packages/tilawa-core",
+    "onnxruntime-web": "1.30.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.11"
+  }
+}

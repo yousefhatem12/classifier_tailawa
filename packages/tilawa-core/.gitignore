@@ -1,0 +1,12 @@
+dist/
+node_modules/
+*.tgz
+
+# Synced from repo root at pack time by `npm run sync-docs`
+README.md
+LICENSE
+NOTICE.md
+
+# Deterministic test fixtures (the repo root ignores model and audio files)
+!test/fixtures/tiny/model.onnx
+!test/fixtures/*.wav

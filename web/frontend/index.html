@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tilawa SDK demo</title>
+  </head>
+  <body>
+    <main>
+      <h1>Tilawa SDK demo</h1>
+      <p>Press Start and recite from anywhere in the Quran. Audio stays on this device.</p>
+      <div class="controls">
+        <button id="toggle" type="button">Start</button>
+        <label>
+          Nūn Sākinah &amp; Tanwīn:
+          <select id="tajweed-mode">
+            <option value="off">Off</option>
+            <option value="warn" selected>Warn</option>
+            <option value="enforce">Enforce</option>
+          </select>
+        </label>
+      </div>
+      <p id="status" role="status">The first start downloads 41.7 MB.</p>
+      <p id="ref"></p>
+      <p id="tajweed-note"></p>
+      <p id="ayah" lang="ar" dir="rtl"></p>
+      <ul id="mistakes" aria-label="Confirmed mistakes"></ul>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

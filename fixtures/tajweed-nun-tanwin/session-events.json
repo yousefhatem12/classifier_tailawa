@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "description": "Golden session event stream for cross-SDK parity (TypeScript + Flutter)",
+  "policy": {
+    "countSelfCorrections": false,
+    "tajweed": {
+      "nunSakinahTanwin": "enforce"
+    }
+  },
+  "events": [
+    {
+      "type": "capabilities",
+      "v": 1,
+      "modelVersion": "tilawa-v6-lite-int8",
+      "referenceVersion": "ref-v6-45",
+      "supported": ["wrong_word", "omitted_word", "added_word", "skipped_passage", "ghunna"],
+      "unsupported": []
+    },
+    {
+      "type": "position",
+      "v": 1,
+      "timeMs": 640,
+      "referenceVersion": "ref-v6-45",
+      "expected": { "surah": 2, "ayah": 5, "word": 4 },
+      "observed": [
+        {
+          "word": { "surah": 2, "ayah": 5, "word": 4 },
+          "span": {
+            "start": { "surah": 2, "ayah": 5, "word": 1 },
+            "end": { "surah": 2, "ayah": 5, "word": 4 }
+          },
+          "confidence": 0.94,
+          "cost": 0.08,
+          "per": 0.02
+        }
+      ],
+      "state": "locked",
+      "tajweedSpans": [
+        {
+          "rule": "idgham_no_ghunnah",
+          "start": { "surah": 2, "ayah": 5, "word": 4 },
+          "end": { "surah": 2, "ayah": 5, "word": 5 },
+          "boundary": "cross_word",
+          "expectedGhunnahCounts": 0,
+          "text": "مِنْ رَبِّهِمْ"
+        }
+      ]
+    },
+    {
+      "type": "checker",
+      "v": 1,
+      "id": "tajweed-1",
+      "timeMs": 920,
+      "state": "suspected",
+      "errorClass": "ghunna",
+      "location": { "surah": 2, "ayah": 27, "word": 6 },
+      "expected": "n+b (iqlab 2-count ghunnah)",
+      "observed": "n",
+      "confidence": 0.87,
+      "tajweed": {
+        "rule": "iqlab",
+        "start": { "surah": 2, "ayah": 27, "word": 6 },
+        "end": { "surah": 2, "ayah": 27, "word": 7 },
+        "boundary": "cross_word",
+        "expectedGhunnahCounts": 2,
+        "text": "مِنۢ بَعْدِ"
+      },
+      "tajweedMode": "enforce"
+    },
+    {
+      "type": "checker",
+      "v": 1,
+      "id": "tajweed-1",
+      "timeMs": 1480,
+      "state": "resolved",
+      "errorClass": "ghunna",
+      "location": { "surah": 2, "ayah": 27, "word": 6 },
+      "confidence": 0.92,
+      "tajweed": {
+        "rule": "iqlab",
+        "start": { "surah": 2, "ayah": 27, "word": 6 },
+        "end": { "surah": 2, "ayah": 27, "word": 7 },
+        "boundary": "cross_word",
+        "expectedGhunnahCounts": 2,
+        "text": "مِنۢ بَعْدِ"
+      },
+      "tajweedMode": "enforce"
+    },
+    {
+      "type": "checker",
+      "v": 1,
+      "id": "tajweed-2",
+      "timeMs": 2100,
+      "state": "confirmed",
+      "errorClass": "ghunna",
+      "location": { "surah": 22, "ayah": 17, "word": 24 },
+      "expected": "tanwin+sh (ikhfa_haqiqi 2-count ghunnah)",
+      "observed": "clear n",
+      "confidence": 0.89,
+      "tajweed": {
+        "rule": "ikhfa_haqiqi",
+        "start": { "surah": 22, "ayah": 17, "word": 24 },
+        "end": { "surah": 22, "ayah": 17, "word": 25 },
+        "boundary": "cross_word",
+        "expectedGhunnahCounts": 2,
+        "text": "شَيْءٍ شَهِيدٌ"
+      },
+      "tajweedMode": "enforce"
+    }
+  ]
+}
